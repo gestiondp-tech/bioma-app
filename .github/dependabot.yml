@@ -1,0 +1,30 @@
+# Dependabot: agrupado y sin rebases automaticos para no agotar CI ni Vercel.
+# Aprobado por David el 11-dic-2026. Doc: https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      time: "06:00"
+      timezone: "Europe/Madrid"
+    open-pull-requests-limit: 3
+    rebase-strategy: "disabled"
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    groups:
+      seguridad:
+        applies-to: security-updates
+        patterns: ["*"]
+      prod-menores:
+        dependency-type: "production"
+        update-types: ["minor", "patch"]
+      dev-menores:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
+      mayores:
+        update-types: ["major"]
+    commit-message:
+      prefix: "chore(deps)"
+    labels: ["dependencies"]

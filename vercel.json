@@ -2,6 +2,11 @@
   "framework": null,
   "installCommand": "npm install",
   "cleanUrls": true,
+  "git": {
+    "deploymentEnabled": {
+      "dependabot/**": false
+    }
+  },
   "headers": [
     {
       "source": "/api/(.*)",
